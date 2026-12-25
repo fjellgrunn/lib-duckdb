@@ -1,0 +1,63 @@
+{
+  "format": "fjell.agent/1",
+  "id": "lib-duckdb",
+  "title": "DuckDB",
+  "role": "lib-duckdb",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/lib-duckdb",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A closed reporting edition answers a fixed question without reading a mutable live system during the query.",
+    "skip": "Use a point reader for the latest balance. A historical edition has deliberately different freshness semantics.",
+    "boundary": "Supply a consistent authorized input snapshot. A query engine cannot reconstruct the authorization or observation boundary that produced it."
+  },
+  "integration": {
+    "surface": [
+      "DuckArchive",
+      "Edition",
+      "MissingEdition"
+    ],
+    "approach": "Open a private DuckDB database and initialize the archive. Capture from validated Items and query by edition and parent. Verify both native driver availability and the error raised for an unknown edition.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Capture two named editions that differ by one amount. Reopen the database, query the earlier edition again and compare grouped totals.",
+    "accept": "The first total stays fixed. The second reflects the change. Only child entries of the chosen kind, account and currency contribute.",
+    "reject": "Ask for a nonexistent edition and for an existing empty edition. Distinguish absence from an empty answer. Refuse to overwrite a closed edition.",
+    "report": "Report edition labels, included record counts, currency and the amounts on both sides of reopen."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/lib-duckdb",
+    "revision": "cfc6f4c6294520b16aeddac21e9cfd794e691644",
+    "referenceVersion": "0.1.0",
+    "path": "tests/archive.test.mjs",
+    "sha256": "15384bc7814735daec55350094024001a7a9912992ad46d91c299146439363fd",
+    "url": "https://github.com/fjellgrunn/lib-duckdb/blob/cfc6f4c6294520b16aeddac21e9cfd794e691644/tests/archive.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first. Check the native DuckDB dependency. Use only a private database or an in-memory connection.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "time",
+    "contracts",
+    "store-codec"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
