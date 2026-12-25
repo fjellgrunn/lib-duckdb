@@ -1,0 +1,44 @@
+{
+  "name": "@fjell/lib-duckdb",
+  "version": "0.1.0",
+  "description": "Capture closed Fjell snapshots and query historical reports with DuckDB.",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fjellgrunn/lib-duckdb.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "docs",
+    "fixtures",
+    "examples",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "example": "node examples/demo.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.20.8"
+  },
+  "dependencies": {
+    "@fjell/store-codec": "https://codeload.github.com/fjellgrunn/store-codec/tar.gz/f4b1dc0dd37ba43a83d54050ba8f23cd6aeb9168",
+    "@duckdb/node-api": "2.0.1-r.2"
+  }
+}

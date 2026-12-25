@@ -1,0 +1,17 @@
+{
+  "format": "fjell.selection/1",
+  "component": "lib-duckdb",
+  "repository": "fjellgrunn/lib-duckdb",
+  "language": "typescript",
+  "version": "0.1.0",
+  "distribution": "source",
+  "question": "What did the November report say before a correction arrived?",
+  "why": "DuckArchive records a complete set of Items under a new edition name. A later correction can be captured separately. The previous answer stays reproducible, with its full keys and relationships available for inspection.",
+  "constraints": "Live edits, continuous replication, multi-process writes and untrusted uploads are outside this adapter. Use a transactional store for operational data and capture an authorized, consistent export for reporting.",
+  "verify": [
+    "npm ci && npm test && npm run example && npm pack --dry-run"
+  ],
+  "example": "examples/demo.mjs",
+  "playbook": "docs/playbooks.md",
+  "expected": "The November edition contains five Items. Two entries in the same statement sum to −3550 USD minor units. Neither the account nor the merchant contributes to the sum."
+}
