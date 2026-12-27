@@ -1,4 +1,4 @@
-# Using @fjell/lib-duckdb 0.1.0 with an agent
+# Using @fjell/lib-duckdb 0.2.0 with an agent
 
 A closed reporting edition answers a fixed question without reading a mutable live system during the query.
 
@@ -45,3 +45,7 @@ npm ci && npm test && npm run example && npm pack --dry-run
 The November edition contains five Items. Two entries in the same statement sum to −3550 USD minor units. Neither the account nor the merchant contributes to the sum.
 
 The tests cover trusted local DuckDB 2.0.1 files and concurrent connections inside one process. They cannot certify another file version or the business meaning of a numeric field. Use read-only mode for completed editions.
+
+## Decision storage
+
+Use the [decision store guide](DECISIONS.md) for this release. Exercise the component contract and the cross-store checks with disposable data. The application owns the scope and the complete record history.

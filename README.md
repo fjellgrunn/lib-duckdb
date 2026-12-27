@@ -1,8 +1,10 @@
 # @fjell/lib-duckdb · TypeScript
 
+**Release 0.2.0** · [Store Decisions in DuckDB](DECISIONS.md) with `@fjell/lib-duckdb/decisions`.
+
 Captures named snapshots in DuckDB. Reopen an edition, verify its Items and compute integer totals over the selected records.
 
-[Source release 0.1.0](https://github.com/fjellgrunn/lib-duckdb/tree/cfc6f4c6294520b16aeddac21e9cfd794e691644) · [Tests](tests) · [Integration checks](docs/playbooks.md)
+[Source release 0.2.0](https://github.com/fjellgrunn/lib-duckdb/releases/tag/v0.2.0) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
 ## Repeat an aggregate query
 
@@ -15,14 +17,14 @@ Capture one closed snapshot. Sum amounts for its entries by account and currency
 Use Node.js 22.14+ or 24 with npm. Install this source archive in your application and commit the lockfile.
 
 ```sh
-npm install --save-exact @fjell/lib-duckdb@https://codeload.github.com/fjellgrunn/lib-duckdb/tar.gz/cfc6f4c6294520b16aeddac21e9cfd794e691644
+npm install --save-exact https://github.com/fjellgrunn/lib-duckdb/releases/download/v0.2.0/fjell-lib-duckdb-0.2.0.tgz
 ```
 
 [API reference](https://getfjell.com/lib-duckdb.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-lib-duckdb) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-lib-duckdb)
 
 ## Run the example
 
-This is a v0.1.0 source project. Start in a clean checkout with Node.js 22.14+ or 24.
+This is a v0.2.0 source project. Start in a clean checkout with Node.js 22.14+ or 24.
 The demo runs in a private in-memory DuckDB database. The driver uses native binaries. The example and tests use synthetic data.
 
 ```sh

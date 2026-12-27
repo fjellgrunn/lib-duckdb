@@ -7,7 +7,7 @@
   "distribution": {
     "name": "@fjell/lib-duckdb",
     "channel": "source",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "entry": "AGENTS.md"
   },
   "decision": {
@@ -19,7 +19,8 @@
     "surface": [
       "DuckArchive",
       "Edition",
-      "MissingEdition"
+      "MissingEdition",
+      "DuckDBDecisionStore"
     ],
     "approach": "Open a private DuckDB database and initialize the archive. Capture from validated Items and query by edition and parent. Verify both native driver availability and the error raised for an unknown edition.",
     "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."

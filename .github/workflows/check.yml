@@ -17,6 +17,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm test
+      - run: npm run test:decisions
       - run: npm run example
       - run: git diff --exit-code -- dist && test -z "$(git ls-files --others --exclude-standard dist)"
       - run: npm pack --dry-run
