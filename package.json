@@ -1,6 +1,6 @@
 {
   "name": "@fjell/lib-duckdb",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Capture closed Fjell snapshots and query historical reports with DuckDB.",
   "license": "Apache-2.0",
   "private": true,
@@ -16,6 +16,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./decisions": {
+      "types": "./dist/decisions.d.ts",
+      "import": "./dist/decisions.js"
     }
   },
   "types": "./dist/index.d.ts",
@@ -28,12 +32,14 @@
     "README.md",
     "LICENSE",
     "FJELL_AGENT.json",
-    "agent"
+    "agent",
+    "DECISIONS.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "example": "node examples/demo.mjs"
+    "example": "node examples/demo.mjs",
+    "test:decisions": "node --test check/decisions.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3",
