@@ -1,10 +1,24 @@
-[![Fjell · TypeScript · DuckDB](docs/cover.jpg)](https://getfjell.com/)
+# @fjell/lib-duckdb · TypeScript
 
-# Fjell DuckDB for TypeScript
+Captures named snapshots in DuckDB. Reopen an edition, verify its Items and compute integer totals over the selected records.
 
-**What did the November report say before a correction arrived?** DuckArchive records a complete set of Items under a new edition name. A later correction can be captured separately. The previous answer stays reproducible, with its full keys and relationships available for inspection.
+[Source release 0.1.0](https://github.com/fjellgrunn/lib-duckdb/tree/cfc6f4c6294520b16aeddac21e9cfd794e691644) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-[Runnable example](examples/demo.mjs) · [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Fjell field guide](https://getfjell.com/)
+## Repeat an aggregate query
+
+Capture one closed snapshot. Sum amounts for its entries by account and currency. Record a correction in another edition. Query the first edition again and check its total is unchanged. Use an operational store for individual record updates.
+
+**Public API** · `DuckArchive`, `Edition`, `MissingEdition`
+
+## Install in an application
+
+Use Node.js 22.14+ or 24 with npm. Install this source archive in your application and commit the lockfile.
+
+```sh
+npm install --save-exact @fjell/lib-duckdb@https://codeload.github.com/fjellgrunn/lib-duckdb/tar.gz/cfc6f4c6294520b16aeddac21e9cfd794e691644
+```
+
+[API reference](https://getfjell.com/lib-duckdb.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-lib-duckdb) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-lib-duckdb)
 
 ## Run the example
 
